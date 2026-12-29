@@ -9,6 +9,11 @@ wheels/
 # Virtual environments
 .venv
 
-
 # Environment file
 .env
+
+# Ruff cache
+.ruff_cache/
+
+#VS code Configs
+.vscode/
