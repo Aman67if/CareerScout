@@ -10,10 +10,6 @@ app = FastAPI()
 async def ask(req: Query):
     return await ask_service(req)
  
-# Scrape Web html endpoint
-@app.get("/ask-stream")
-async def scrapeWeb():
-    return "Hello world"
 
 
 

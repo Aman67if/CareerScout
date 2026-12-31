@@ -1,12 +1,15 @@
+import inspect
 from ollama import AsyncClient
 from src.schemas.ask_schemas import Query
 from src.tools.ask_tool import add_nums
+from src.tools.job_search_tool import job_search_tool
 from src.app.config import OLLAMA_MODEL, OLLAMA_SYSTEM_PROMPT, OLLAMA_KEEP_ALIVE
 
 client = AsyncClient()
 
 TOOLS = {
     "add_nums": add_nums,
+    "job_search_tool": job_search_tool
 }
 MAX_TOOL_TRIES = 5
 
@@ -43,7 +46,10 @@ async def ask_service(q: Query) -> dict[str, str]:
                 result = f"Unknown tool: {tool_call.function.name}"
             else:
                 try:
-                    result = fn(**tool_call.function.arguments)
+                    if inspect.iscoroutinefunction(fn):
+                        result = await fn(**tool_call.function.arguments)
+                    else:
+                        result = fn(**tool_call.function.arguments)
                 except Exception as exc:
                     result = f"Tool error: {exc}"
 
